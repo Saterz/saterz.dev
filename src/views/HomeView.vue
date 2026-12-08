@@ -5,9 +5,7 @@ import {
   type CurrentlyWatchingAnime,
   type RecentlyFinishedAnime,
 } from '@/api/anilist'
-import { getLastFMImage, getRecentTracks } from '@/api/lastfm'
 import { computed, ref } from 'vue'
-import { ChartNoAxesColumn } from '@lucide/vue'
 
 const siteTitle = `
   █████████    █████████   ███████████ ██████████ ███████████   ███████████
@@ -44,13 +42,9 @@ const currentAge = computed(() => {
   return age
 })
 
-const recentTracks = ref<Awaited<ReturnType<typeof getRecentTracks>> | null>(null)
 const currentAnimes = ref<CurrentlyWatchingAnime[] | null>(null)
 const recentlyFinishedAnimes = ref<RecentlyFinishedAnime[] | null>(null)
 
-getRecentTracks(15).then((tracks) => {
-  recentTracks.value = tracks
-})
 getCurrentlyWatchingAnime(10).then((animes) => {
   currentAnimes.value = animes
 })
@@ -69,38 +63,6 @@ getRecentlyFinished(10).then((animes) => {
         </p>
       </div>
     </div>
-
-    <aside class="home__music">
-      <div class="home-music__header">
-        <h3 class="home-music__title">Music</h3>
-        <p v-if="recentTracks" class="home-music__scrobbles">
-          {{ recentTracks['@attr'].total }}+ scrobbles
-        </p>
-      </div>
-      <div v-if="recentTracks" class="home-music__tracks">
-        <div v-for="track in recentTracks.track" :key="track.url" class="home-music__track">
-          <img
-            :src="getLastFMImage(track.image, 'medium')"
-            class="home-music__track-image u-no-flex-shrink"
-            alt=""
-          />
-          <div class="home-music__track-details">
-            <a :href="track.url">
-              <p>{{ track.name }}</p>
-            </a>
-            <p>{{ track.artist['#text'] }}</p>
-          </div>
-          <p
-            v-if="track['@attr']?.nowplaying === 'true'"
-            class="home-music__now-playing u-no-flex-shrink"
-            title="Now playing"
-          >
-            <ChartNoAxesColumn />
-          </p>
-        </div>
-      </div>
-      <p v-else class="home-music__loading">Loading tracks...</p>
-    </aside>
   </div>
 </template>
 
@@ -141,49 +103,6 @@ getRecentlyFinished(10).then((animes) => {
 }
 
 .home-bio__subtitle {
-    font-size: 2rem;
-}
-
-.home__music {
-  display: flex;
-  flex-direction: column;
-  max-height: 50%;
-  overflow: hidden;
-}
-
-.home-music__title {
   font-size: 2rem;
-}
-
-.home-music__tracks {
-  display: flex;
-  flex-direction: column;
-  overflow-y: scroll;
-  gap: 1rem;
-}
-
-.home-music__track {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.home-music__track-image {
-  border-radius: 10%;
-  flex-shrink: 0;
-}
-
-.home-music__track-details {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.home-music__track-details p {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 </style>
