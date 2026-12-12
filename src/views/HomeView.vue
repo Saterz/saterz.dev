@@ -7,7 +7,7 @@ import {
 } from '@/api/anilist'
 import { computed, ref } from 'vue'
 
-const siteTitle = `
+const SITE_TITLE = `
   █████████    █████████   ███████████ ██████████ ███████████   ███████████
  ███▒▒▒▒▒███  ███▒▒▒▒▒███ ▒█▒▒▒███▒▒▒█▒▒███▒▒▒▒▒█▒▒███▒▒▒▒▒███ ▒█▒▒▒▒▒▒███
 ▒███    ▒▒▒  ▒███    ▒███ ▒   ▒███  ▒  ▒███  █ ▒  ▒███    ▒███ ▒     ███▒
@@ -57,7 +57,7 @@ getRecentlyFinished(10).then((animes) => {
   <div class="home">
     <div class="home__main">
       <div class="home__bio">
-        <h1 class="home-bio__title" aria-label="Saterz">{{ siteTitle }}</h1>
+        <h1 class="home-bio__title" aria-label="Saterz">{{ SITE_TITLE }}</h1>
         <p class="home-bio__subtitle">
           A {{ currentAge }}yo Caribbean-born trilingual aspiring developer and
           <a href="/photos">photographer</a>.
